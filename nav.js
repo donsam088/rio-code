@@ -1,7 +1,7 @@
 /* Rio Code — calm layout: bottom tab bar (Play · Path · Rig · Team · Code), one big Continue button,
    Duolingo-style path, one code challenge at a time, settings behind ⚙️, welcome popup for the name. */
 const TABS=[["play","🏠","Play"],["path","🗺️","Path"],["rig","🎒","Rig"],["team","👥","Team"],["code","🧪","Code"]];
-function navBar(cur){const u=FUN.unread();return`<nav class="bnav">${TABS.map(([k,e,l])=>`<button data-nav="${k}" class="${k===cur?"on":""}"><span>${e}</span>${l}${k==="team"&&u?`<i class="dot">${u}</i>`:""}</button>`).join("")}</nav>`}
+function navBar(cur){const u=FUN.unread();return`<nav class="bnav">${TABS.map(([k,e,l])=>`<button data-nav="${k}" class="${k===cur?"on":""}"><span>${["play","path","rig","code"].includes(k)?`<img class="ti" src="img/tab-${k}.webp" alt="">`:e}</span>${l}${k==="team"&&u?`<i class="dot">${u}</i>`:""}</button>`).join("")}</nav>`}
 function topBar(title){return`<header><h1>${title}</h1><span class="pill">⚡ ${P.xp}</span><button class="gear" id="gear" aria-label="Settings">⚙️</button></header>`}
 function wireNav(){document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{FUN.sound("click");home(b.dataset.nav)});const g=$("#gear");if(g)g.onclick=settings}
 function refreshMail(){if(!home._f&&Date.now()-(home._t||0)>20000){home._f=1;home._t=Date.now();FUN.fetchMail().then(ch=>{home._f=0;if(ch&&!document.querySelector(".tabs")&&!document.querySelector(".modal")&&!document.querySelector(".ed"))home()})}}
@@ -103,7 +103,7 @@ function playground(fromDay,inc){
 FUN.css5=`
 .wrap{padding-bottom:110px}
 header .gear{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:18px}
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:space-around;background:rgba(15,27,36,.96);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+.bnav .ti{width:30px;height:30px;object-fit:contain;display:block;margin:0 auto;opacity:.9;transition:.15s}.bnav .on .ti{opacity:1;transform:scale(1.15)}.bnav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:space-around;background:rgba(15,27,36,.96);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
 .bnav button{background:none;color:var(--soft);display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700;padding:4px 10px;position:relative;min-width:60px}
 .bnav button span{font-size:24px;line-height:1.1;filter:grayscale(.6);transition:transform .15s}.bnav button.on{color:var(--acc)}.bnav button.on span{filter:none;transform:scale(1.15)}
 .bnav .dot{position:absolute;top:0;right:8px;background:var(--bad);color:#fff;border-radius:10px;font-style:normal;font-size:11px;padding:0 6px}
