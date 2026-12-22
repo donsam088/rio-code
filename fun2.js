@@ -46,22 +46,22 @@ FUN.ship=n=>{P.gens=P.gens||{};if(P.gens[n])return;P.gens[n]=Date.now();save();c
 
 /* ---------- Bug monsters + Bugdex ---------- */
 FUN.BUGS=[
- {k:"SyntaxError",n:"Syntax Slime",e:"🦠",c:"#5fd38d",tip:"It hides in missing quotes, brackets ( ) and colons :"},
- {k:"IndentationError",n:"Indent Imp",e:"🪜",c:"#c77dff",tip:"It messes up the spaces at the start of lines. Inside if/else = 4 spaces."},
- {k:"NameError",n:"Name Ghost",e:"👻",c:"#9db3ff",tip:"It eats names Python doesn't know. Check spelling and capitals."},
- {k:"TypeError",n:"Type Mimic",e:"🎭",c:"#ffb36b",tip:"It mixes text and numbers. Use int(), str() or an f-string."},
- {k:"ValueError",n:"Value Joker",e:"🃏",c:"#ff7aa8",tip:"It gives int() things that aren't numbers."},
- {k:"ZeroDivisionError",n:"Zero Hole",e:"🕳️",c:"#8a96a3",tip:"It tries to divide by zero. Nobody can do that!"},
- {k:"Logic",n:"Logic Gremlin",e:"🐛",c:"#ffd166",tip:"No error message, but the answer is wrong. Read your output carefully!"}];
+ {k:"SyntaxError",img:"bug-syntax.webp",n:"Syntax Slime",e:"🦠",c:"#5fd38d",tip:"It hides in missing quotes, brackets ( ) and colons :"},
+ {k:"IndentationError",img:"bug-indent.webp",n:"Indent Imp",e:"🪜",c:"#c77dff",tip:"It messes up the spaces at the start of lines. Inside if/else = 4 spaces."},
+ {k:"NameError",img:"bug-name.webp",n:"Name Ghost",e:"👻",c:"#9db3ff",tip:"It eats names Python doesn't know. Check spelling and capitals."},
+ {k:"TypeError",img:"bug-type.webp",n:"Type Mimic",e:"🎭",c:"#ffb36b",tip:"It mixes text and numbers. Use int(), str() or an f-string."},
+ {k:"ValueError",img:"bug-value.webp",n:"Value Joker",e:"🃏",c:"#ff7aa8",tip:"It gives int() things that aren't numbers."},
+ {k:"ZeroDivisionError",img:"bug-zero.webp",n:"Zero Hole",e:"🕳️",c:"#8a96a3",tip:"It tries to divide by zero. Nobody can do that!"},
+ {k:"Logic",img:"bug-logic.webp",n:"Logic Gremlin",e:"🐛",c:"#ffd166",tip:"No error message, but the answer is wrong. Read your output carefully!"}];
 FUN.bugOf=t=>FUN.BUGS.find(b=>b.k===t)||(/Error/.test(t)?{k:t,n:t.replace("Error"," Beast"),e:"👾",c:"#ff7a6b",tip:"A rare bug! Read the error message."}:FUN.BUGS[6]);
 FUN.bugSeen=t=>{P.bugs=P.bugs||{};const b=P.bugs[t]=P.bugs[t]||{seen:0,won:0};const first=!b.seen;b.seen++;save();return first};
 FUN.monster=t=>{const b=FUN.bugOf(t),first=FUN.bugSeen(b.k);
-  return`<div class="mon2" style="--c:${b.c}"><span class="me">${b.e}</span><div><b>${first?"NEW! ":""}A wild ${b.n} appeared!</b><br><small>${b.tip}</small><br><small style="opacity:.75">Fix your code and press Run again to defeat it ⚔️</small></div></div>`};
+  return`<div class="mon2" style="--c:${b.c}">${b.img?`<img class="meimg" src="${IMG(b.img)}" alt="">`:`<span class="me">${b.e}</span>`}<div><b>${first?"NEW! ":""}A wild ${b.n} appeared!</b><br><small>${b.tip}</small><br><small style="opacity:.75">Fix your code and press Run again to defeat it ⚔️</small></div></div>`};
 FUN.defeat=t=>{const b=FUN.bugOf(t);P.bugs=P.bugs||{};const r=P.bugs[b.k]=P.bugs[b.k]||{seen:1,won:0};r.won++;save();addXP(10);FUN.sound("pass");FUN.confetti(40);
-  FUN.toast(`<span style="font-size:34px">${b.e}💥</span><div><b>You defeated the ${b.n}!</b><br><small>+10 XP · added to your Bugdex</small></div>`)};
+  FUN.toast(`${b.img?`<img src="${IMG(b.img)}" style="width:54px" alt="">`:`<span style="font-size:34px">${b.e}</span>`}💥<div><b>You defeated the ${b.n}!</b><br><small>+10 XP · added to your Bugdex</small></div>`)};
 FUN.bugdex=()=>{P.bugs=P.bugs||{};const n=FUN.BUGS.filter(b=>P.bugs[b.k]&&P.bugs[b.k].seen).length;
   return`<div class="card"><h3>📕 Bugdex <span class="pill">${n}/${FUN.BUGS.length} found</span></h3><div class="s" style="color:var(--soft);font-size:14px;margin-bottom:8px">Every coding error is a bug monster. Meet them all, then beat them by fixing your code!</div>
-  <div class="dex">${FUN.BUGS.map(b=>{const r=P.bugs[b.k];return r&&r.seen?`<div class="dx" style="--c:${b.c}"><span>${b.e}</span><b>${b.n}</b><small>${b.k==="Logic"?"wrong output":b.k}</small><em>⚔️ ${r.won} defeated</em></div>`:`<div class="dx lock"><span>❓</span><b>???</b><small>not found yet</small></div>`}).join("")}</div></div>`};
+  <div class="dex">${FUN.BUGS.map(b=>{const r=P.bugs[b.k];return r&&r.seen?`<div class="dx" style="--c:${b.c}">${b.img?`<img src="${IMG(b.img)}" alt="">`:`<span>${b.e}</span>`}<b>${b.n}</b><small>${b.k==="Logic"?"wrong output":b.k}</small><em>⚔️ ${r.won} defeated</em></div>`:`<div class="dx lock"><span>❓</span><b>???</b><small>not found yet</small></div>`}).join("")}</div></div>`};
 
 /* ---------- secret codes: redeem("CODE") in Python ---------- */
 FUN.CODES={WAKEUP:{xp:30,msg:"Your AI woke up early!"},TURBO:{xp:50,msg:"Turbo mode activated!"},BUGHUNTER:{xp:40,msg:"Official Bug Hunter!"},RIOROCKS:{xp:25,msg:"Rio says thank you! 🦜"},COPILOT:{xp:60,msg:"Thanks for being a co-pilot!"}};
@@ -108,7 +108,7 @@ FUN.css4=`
 .mon2{display:flex;gap:12px;align-items:center;background:#2a1820;border:2px solid var(--c);border-radius:14px;padding:10px 12px;margin-top:8px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
 .mon2 .me{font-size:44px;animation:wob 1s ease-in-out infinite}@keyframes wob{50%{transform:rotate(-10deg) scale(1.1)}}
 .toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:120;background:var(--panel);border:2px solid var(--gold);border-radius:16px;padding:10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:92vw}
-.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.dx{background:var(--card);border:2px solid var(--c);border-radius:12px;padding:8px;text-align:center}.dx span{font-size:34px;display:block}.dx b{display:block}.dx small{display:block;color:var(--soft);font-size:11px}.dx em{font-size:12px;color:var(--gold);font-style:normal}.dx.lock{border-color:var(--line);opacity:.55}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.dx{background:var(--card);border:2px solid var(--c);border-radius:12px;padding:8px;text-align:center}.dx span{font-size:34px;display:block}.dx img{width:72px;height:72px;object-fit:contain;display:block;margin:0 auto}.meimg{width:84px;height:84px;object-fit:contain;animation:wob 1s ease-in-out infinite;flex:none}.dx b{display:block}.dx small{display:block;color:var(--soft);font-size:11px}.dx em{font-size:12px;color:var(--gold);font-style:normal}.dx.lock{border-color:var(--line);opacity:.55}
 .farmhead{display:flex;justify-content:space-between;align-items:flex-end;background-size:cover;background-position:center;border-radius:12px;padding:40px 14px 12px;position:relative;overflow:hidden}
 .farmhead::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,22,.1),rgba(8,16,22,.85))}.farmhead>*{position:relative}.ftot{font-size:20px;color:var(--gold)}
 .racks{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:10px 0}.racks i{height:34px;border-radius:4px;background:#1a2730;border:1px solid #2a3a44}
