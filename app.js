@@ -202,5 +202,5 @@ function playground(fromDay,inc){
   $("#bk").onclick=()=>fromDay?day(fromDay,"learn"):home();
   wireEditor("edP",v=>{P.files.play=v;save()});runner($("#rnP"),()=>$("#edP").value,{onVars:v=>{$("#garP").innerHTML=FUN.garage(FUN.fromVars(v))}});
 }
-{const inc=FUN.incoming();if(inc)playground(null,inc);else home()}
+/* start-up is in nav.js */
 window.addEventListener("hashchange",()=>{const inc=FUN.incoming();if(inc)playground(null,inc)});
